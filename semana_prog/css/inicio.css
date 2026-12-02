@@ -1,0 +1,279 @@
+/* Importando uma fonte elegante e moderna */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    min-height: 100vh;
+    /* Fundo suave com tom levemente esverdeado/azulado inspirador */
+    background: linear-gradient(135deg, #071310 0%, #0c1a25 100%);
+    background-attachment: fixed;
+    color: #f1f5f9;
+    overflow-x: hidden;
+}
+
+/* Animação suave de surgimento */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Cabeçalho Flutuante */
+.cabecalho {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(7, 19, 16, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 18px 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Container flexível interno do cabeçalho */
+.cabecalho-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    justify-content: flex-start;
+    box-sizing: border-box;
+}
+
+/* Estilização da Logo "Vitality Org" */
+/* Logo alinhada à esquerda com efeito de crescimento ao passar o mouse */
+.logo {
+    font-size: 1.4em;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+    letter-spacing: -0.5px;
+    z-index: 2;
+    display: inline-block; /* Necessário para aplicar a transformação de escala suavemente */
+    transition: transform 0.3s ease; /* Transição suave de 0.3 segundos */
+}
+
+/* Animação de zoom/aumento de tamanho ao passar o mouse */
+.logo:hover {
+    transform: scale(1.08); /* Aumenta o tamanho em 8% */
+}
+
+.logo span {
+    color: #4ade80;
+}
+
+/* Menu de Navegação */
+.navegacao {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%); /* Força o alinhamento exato ao centro da tela */
+    display: flex;
+    gap: 30px;
+}
+
+.navegacao a {
+    position: relative;
+    color: #94a3b8;
+    text-decoration: none;
+    margin: 0; /* Margem removida pois agora usamos gap no pai */
+    font-weight: 500;
+    font-size: 1.05em;
+    display: inline-block;
+    transition: color 0.3s ease;
+}
+
+.navegacao a:hover, .navegacao a.ativo {
+    color: #4ade80;
+}
+
+.navegacao a::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    width: 0%;
+    height: 2px;
+    background: #4ade80;
+    border-radius: 2px;
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+}
+
+.navegacao a:hover::after, .navegacao a.ativo::after {
+    width: 100%;
+}
+
+/* Hero Section (Apresentação Principal) */
+.hero-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 160px 20px 80px 20px;
+    animation: fadeIn 1s ease-out;
+}
+
+.hero-conteudo {
+    max-width: 800px;
+}
+
+.tag-ods {
+    display: inline-block;
+    background: rgba(74, 222, 128, 0.1);
+    color: #4ade80;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.85em;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(74, 222, 128, 0.2);
+}
+
+.hero-conteudo h1 {
+    font-size: 3em;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.hero-conteudo h1 span {
+    color: #4ade80;
+    background: linear-gradient(90deg, #4ade80, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-conteudo p {
+    font-size: 1.15em;
+    color: #94a3b8;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+.hero-botoes {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-primario, .btn-secundario {
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-primario {
+    background: #4ade80;
+    color: #052e16;
+    box-shadow: 0 4px 20px rgba(74, 222, 128, 0.3);
+}
+
+.btn-primario:hover {
+    background: #22c55e;
+    transform: translateY(-2px);
+}
+
+.btn-secundario {
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.btn-secundario:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Seção de Pilares (Cards com Fotos Reais) */
+.pilares-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px 80px 20px;
+    animation: fadeIn 1.2s ease-out;
+}
+
+.titulo-secao {
+    text-align: center;
+    font-size: 2.2em;
+    margin-bottom: 50px;
+    font-weight: 600;
+    color: #f8fafc;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.card-pilar {
+    background: rgba(15, 23, 42, 0.6);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-pilar:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    border-color: rgba(74, 222, 128, 0.3);
+}
+
+/* Imagem de fundo nos cards com efeito dinâmico */
+.card-imagem {
+    height: 220px;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.5s ease;
+}
+
+.card-pilar:hover .card-imagem {
+    transform: scale(1.05);
+}
+
+.card-info {
+    padding: 25px;
+    text-align: left;
+}
+
+.card-info h3 {
+    margin-top: 0;
+    font-size: 1.4em;
+    color: #4ade80;
+    margin-bottom: 12px;
+}
+
+.card-info p {
+    color: #94a3b8;
+    font-size: 0.95em;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Rodapé */
+.rodape {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    color: #64748b;
+    font-size: 0.9em;
+}
